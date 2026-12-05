@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="860" viewBox="0 0 1320 860" role="img" aria-label="Arquitetura de aplicação web altamente disponível na AWS">
+  <defs>
+    <style>
+      .title{font:700 28px Arial,sans-serif;fill:#1f2937}
+      .sub{font:14px Arial,sans-serif;fill:#4b5563}
+      .label{font:700 14px Arial,sans-serif;fill:#1f2937}
+      .small{font:12px Arial,sans-serif;fill:#374151}
+      .tiny{font:11px Arial,sans-serif;fill:#4b5563}
+      .box{fill:#ffffff;stroke:#9ca3af;stroke-width:1.5;rx:10;ry:10}
+      .vpc{fill:#f8fafc;stroke:#64748b;stroke-width:2;rx:16;ry:16}
+      .pub{fill:#eff6ff;stroke:#60a5fa;stroke-width:1.5;stroke-dasharray:6 4;rx:12;ry:12}
+      .priv{fill:#f0fdf4;stroke:#86efac;stroke-width:1.5;stroke-dasharray:6 4;rx:12;ry:12}
+      .alb{fill:#eef2ff;stroke:#6366f1;stroke-width:2;rx:10;ry:10}
+      .ec2{fill:#fff7ed;stroke:#f59e0b;stroke-width:2;rx:10;ry:10}
+      .rds{fill:#fdf2f8;stroke:#ec4899;stroke-width:2;rx:10;ry:10}
+      .cache{fill:#fefce8;stroke:#eab308;stroke-width:2;rx:10;ry:10}
+      .efs{fill:#ecfeff;stroke:#06b6d4;stroke-width:2;rx:10;ry:10}
+      .svc{fill:#f5f3ff;stroke:#8b5cf6;stroke-width:2;rx:10;ry:10}
+      .a{stroke:#4b5563;stroke-width:2.2;fill:none;marker-end:url(#m))}
+      .ab{stroke:#2563eb;stroke-width:2.2;fill:none;marker-end:url(#mb))}
+      .ag{stroke:#059669;stroke-width:2.2;fill:none;marker-end:url(#mg))}
+      .ao{stroke:#d97706;stroke-width:2;fill:none;marker-end:url(#mo))}
+      .ap{stroke:#7c3aed;stroke-width:2;fill:none;marker-end:url(#mp))}
+    </style>
+    <marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#4b5563"/></marker>
+    <marker id="mb" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="mg" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="mo" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="mp" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="1320" height="860" fill="#f8fafc"/>
+  <text x="660" y="42" text-anchor="middle" class="title">Aplicação Web Altamente Disponível na AWS</text>
+  <text x="660" y="68" text-anchor="middle" class="sub">CloudFormation + ALB + Auto Scaling + Aurora Multi-AZ + ElastiCache + EFS + FIS</text>
+
+  <rect x="70" y="140" width="140" height="90" class="box"/>
+  <text x="140" y="175" text-anchor="middle" class="label">Usuários</text>
+  <text x="140" y="198" text-anchor="middle" class="small">Internet</text>
+  <text x="140" y="216" text-anchor="middle" class="tiny">HTTP /wp-login.php</text>
+
+  <rect x="260" y="100" width="860" height="690" class="vpc"/>
+  <text x="285" y="128" class="label">VPC (múltiplas AZs)</text>
+
+  <!-- Public subnets / ALB -->
+  <rect x="300" y="150" width="780" height="120" class="pub"/>
+  <text x="320" y="172" class="small">Sub-redes públicas</text>
+  <rect x="600" y="170" width="180" height="80" class="alb"/>
+  <text x="690" y="200" text-anchor="middle" class="label">Application</text>
+  <text x="690" y="218" text-anchor="middle" class="label">Load Balancer</text>
+  <text x="690" y="238" text-anchor="middle" class="tiny">health check /wp-login.php</text>
+
+  <!-- AZ A -->
+  <rect x="300" y="300" width="360" height="430" class="priv"/>
+  <text x="320" y="322" class="small">AZ A — sub-redes privadas (app/dados)</text>
+  <rect x="340" y="350" width="280" height="120" class="ec2"/>
+  <text x="480" y="382" text-anchor="middle" class="label">EC2 (WordPress)</text>
+  <text x="480" y="404" text-anchor="middle" class="small">Auto Scaling Group</text>
+  <text x="480" y="426" text-anchor="middle" class="tiny">Launch Template (user data)</text>
+  <text x="480" y="446" text-anchor="middle" class="tiny">monta EFS / conecta Aurora+Cache</text>
+
+  <rect x="340" y="520" width="130" height="90" class="rds"/>
+  <text x="405" y="550" text-anchor="middle" class="label">Aurora</text>
+  <text x="405" y="568" text-anchor="middle" class="small">Writer</text>
+  <text x="405" y="586" text-anchor="middle" class="tiny">MySQL</text>
+
+  <rect x="490" y="520" width="130" height="90" class="cache"/>
+  <text x="555" y="550" text-anchor="middle" class="label">ElastiCache</text>
+  <text x="555" y="568" text-anchor="middle" class="small">Memcached</text>
+  <text x="555" y="586" text-anchor="middle" class="tiny">nó 1</text>
+
+  <rect x="410" y="640" width="140" height="70" class="efs"/>
+  <text x="480" y="668" text-anchor="middle" class="label">EFS mount target</text>
+  <text x="480" y="688" text-anchor="middle" class="tiny">NFS 2049</text>
+
+  <!-- AZ B -->
+  <rect x="700" y="300" width="360" height="430" class="priv"/>
+  <text x="720" y="322" class="small">AZ B — sub-redes privadas (app/dados)</text>
+  <rect x="740" y="350" width="280" height="120" class="ec2"/>
+  <text x="880" y="382" text-anchor="middle" class="label">EC2 (WordPress)</text>
+  <text x="880" y="404" text-anchor="middle" class="small">Auto Scaling Group</text>
+  <text x="880" y="426" text-anchor="middle" class="tiny">capacidade desejada/min 2</text>
+  <text x="880" y="446" text-anchor="middle" class="tiny">reposição automática</text>
+
+  <rect x="740" y="520" width="130" height="90" class="rds"/>
+  <text x="805" y="550" text-anchor="middle" class="label">Aurora</text>
+  <text x="805" y="568" text-anchor="middle" class="small">Reader</text>
+  <text x="805" y="586" text-anchor="middle" class="tiny">failover</text>
+
+  <rect x="890" y="520" width="130" height="90" class="cache"/>
+  <text x="955" y="550" text-anchor="middle" class="label">ElastiCache</text>
+  <text x="955" y="568" text-anchor="middle" class="small">Memcached</text>
+  <text x="955" y="586" text-anchor="middle" class="tiny">nó 2</text>
+
+  <rect x="810" y="640" width="140" height="70" class="efs"/>
+  <text x="880" y="668" text-anchor="middle" class="label">EFS mount target</text>
+  <text x="880" y="688" text-anchor="middle" class="tiny">NFS 2049</text>
+
+  <!-- Shared services -->
+  <rect x="1145" y="150" width="145" height="90" class="svc"/>
+  <text x="1217" y="182" text-anchor="middle" class="label">CloudFormation</text>
+  <text x="1217" y="204" text-anchor="middle" class="tiny">VPC + Launch</text>
+  <text x="1217" y="222" text-anchor="middle" class="tiny">Template</text>
+
+  <rect x="1145" y="280" width="145" height="90" class="svc"/>
+  <text x="1217" y="312" text-anchor="middle" class="label">AWS FIS</text>
+  <text x="1217" y="334" text-anchor="middle" class="tiny">termina instâncias</text>
+  <text x="1217" y="352" text-anchor="middle" class="tiny">em uma AZ</text>
+
+  <rect x="1145" y="430" width="145" height="90" class="efs"/>
+  <text x="1217" y="462" text-anchor="middle" class="label">Amazon EFS</text>
+  <text x="1217" y="484" text-anchor="middle" class="small">File system</text>
+  <text x="1217" y="502" text-anchor="middle" class="tiny">compartilhado</text>
+
+  <!-- arrows -->
+  <path d="M210 185 L600 205" class="ab"/><text x="400" y="176" class="tiny" fill="#2563eb">requisições</text>
+  <path d="M650 250 L520 350" class="ab"/>
+  <path d="M730 250 L840 350" class="ab"/>
+
+  <path d="M480 470 L430 520" class="ag"/><path d="M480 470 L540 520" class="ao"/>
+  <path d="M880 470 L820 520" class="ag"/><path d="M880 470 L940 520" class="ao"/>
+
+  <path d="M480 470 L480 640" class="a"/><path d="M880 470 L880 640" class="a"/>
+  <path d="M550 675 L810 675" class="a"/><text x="680" y="662" text-anchor="middle" class="tiny">armazenamento compartilhado</text>
+
+  <path d="M470 565 L740 565" class="ag"/><text x="605" y="552" text-anchor="middle" class="tiny" fill="#059669">replicação / Multi-AZ</text>
+
+  <path d="M1145 195 L1080 195" class="ap"/><path d="M1145 325 L1020 390" class="ap"/>
+  <path d="M1145 475 L950 675" class="a"/>
+
+  <rect x="70" y="760" width="1220" height="70" class="box"/>
+  <text x="95" y="788" class="small"><tspan font-weight="700">Validação:</tspan> login no WordPress via DNS do ALB. <tspan font-weight="700">Resiliência:</tspan> FIS encerra instâncias em uma AZ → ALB roteia para AZ saudável → ASG repõe instâncias (capacidade desejada mantida).</text>
+  <text x="95" y="812" class="tiny">Notas: RDS/ElastiCache/EC2/EFS em sub-redes privadas; ALB público; SGs limitam acesso (SG-to-SG para NFS/DB/cache).</text>
+</svg>
